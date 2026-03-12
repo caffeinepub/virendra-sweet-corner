@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Playfair Display ─── */
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/playfairdisplay/v37/nuFiD-vYSZviVYUb_rj3ij__anPXDTnohkk62xU.woff2")
+    format("woff2");
+}
+
+/* ─── General Sans fallback via system fonts ─── */
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* ── Brand tokens (raw L C H — no oklch() wrapper) ── */
+    --saffron: 0.62 0.22 52;
+    --gold: 0.74 0.16 88;
+    --deep-gold: 0.60 0.15 80;
+    --maroon: 0.28 0.13 15;
+    --deep-maroon: 0.18 0.10 12;
+    --cream: 0.98 0.02 90;
+    --warm-white: 0.99 0.01 90;
+
+    /* ── Semantic tokens ── */
+    --background: 0.98 0.02 90;
+    --foreground: 0.18 0.10 12;
+    --card: 0.99 0.01 90;
+    --card-foreground: 0.18 0.10 12;
+    --popover: 0.99 0.01 90;
+    --popover-foreground: 0.18 0.10 12;
+    --primary: 0.28 0.13 15;
+    --primary-foreground: 0.98 0.02 90;
+    --secondary: 0.74 0.16 88;
+    --secondary-foreground: 0.18 0.10 12;
+    --muted: 0.94 0.03 90;
+    --muted-foreground: 0.50 0.07 40;
+    --accent: 0.62 0.22 52;
+    --accent-foreground: 0.99 0.01 90;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.04 80;
+    --input: 0.90 0.03 85;
+    --ring: 0.62 0.22 52;
+    --chart-1: 0.62 0.22 52;
+    --chart-2: 0.74 0.16 88;
+    --chart-3: 0.28 0.13 15;
+    --chart-4: 0.60 0.15 80;
+    --chart-5: 0.50 0.10 30;
+    --sidebar: 0.98 0.02 90;
+    --sidebar-foreground: 0.18 0.10 12;
+    --sidebar-primary: 0.28 0.13 15;
+    --sidebar-primary-foreground: 0.98 0.02 90;
+    --sidebar-accent: 0.62 0.22 52;
+    --sidebar-accent-foreground: 0.99 0.01 90;
+    --sidebar-border: 0.88 0.04 80;
+    --sidebar-ring: 0.62 0.22 52;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", "Segoe UI", system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  }
+}
+
+@layer utilities {
+  .font-playfair {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  }
+
+  .text-shadow-gold {
+    text-shadow: 0 2px 12px oklch(0.60 0.15 80 / 0.4);
+  }
+
+  .text-shadow-dark {
+    text-shadow: 0 2px 8px oklch(0.1 0.05 10 / 0.6);
+  }
+
+  .bg-saffron {
+    background-color: oklch(var(--saffron));
+  }
+
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+
+  .bg-maroon {
+    background-color: oklch(var(--maroon));
+  }
+
+  .bg-deep-maroon {
+    background-color: oklch(var(--deep-maroon));
+  }
+
+  .bg-cream {
+    background-color: oklch(var(--cream));
+  }
+
+  .text-saffron {
+    color: oklch(var(--saffron));
+  }
+
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+
+  .text-maroon {
+    color: oklch(var(--maroon));
+  }
+
+  .text-cream {
+    color: oklch(var(--cream));
+  }
+
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+
+  .border-saffron {
+    border-color: oklch(var(--saffron));
+  }
+
+  .border-maroon {
+    border-color: oklch(var(--maroon));
+  }
+
+  .ornament-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .ornament-divider::before,
+  .ornament-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      oklch(var(--gold)),
+      transparent
+    );
+  }
+
+  .card-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-shine::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      transparent,
+      oklch(1 0 0 / 0.1),
+      transparent
+    );
+    transform: skewX(-25deg);
+    transition: left 0.5s ease;
+    pointer-events: none;
+  }
+
+  .card-shine:hover::before {
+    left: 125%;
+  }
+}
+
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(var(--cream));
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--maroon));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--saffron));
+}
+
+/* ── Smooth anchor scroll offset for sticky nav ── */
+[id] {
+  scroll-margin-top: 4.5rem;
+}
